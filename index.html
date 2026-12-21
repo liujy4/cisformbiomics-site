@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cisform BiOmics, LLC | Multi-Omics &amp; Bioinformatics Consulting</title>
+  <meta name="description" content="Cisform BiOmics, LLC provides Ph.D.-led bioinformatics, next-generation sequencing (NGS) pipelines, multi-omics integration, and quantitative biology consulting." />
+  <style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --border: #e2e8f0;
+      --card-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #0f172a;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      background-color: var(--accent);
+      color: #ffffff !important;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+      color: #ffffff;
+      padding: 5rem 1.5rem;
+    }
+
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(204, 251, 241, 0.15);
+      color: #5eead4;
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+      font-weight: 800;
+      max-width: 820px;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      max-width: 720px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: #14b8a6;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 0.8rem 1.5rem;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #2dd4bf;
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background-color: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-weight: 600;
+      padding: 0.8rem 1.5rem;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Shared Section Layout */
+    section {
+      padding: 4.5rem 1.5rem;
+      scroll-margin-top: 72px;
+    }
+
+    .section-alt {
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 2.75rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.85rem;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.015em;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 680px;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      color: #0f172a;
+      margin-bottom: 0.65rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .card ul li {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      padding-left: 1.25rem;
+      position: relative;
+      margin-bottom: 0.45rem;
+    }
+
+    .card ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .price-tag {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    .turnaround {
+      color: var(--text-muted);
+    }
+
+    /* Why Cisform / Deliverables */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .pillar {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+
+    .pillar h3 {
+      font-size: 1.05rem;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    .pillar p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* Engagement Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .step-card {
+      padding: 1.5rem;
+      border-left: 3px solid var(--accent);
+      background: var(--bg-subtle);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .step-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .step-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.45rem;
+      color: #0f172a;
+    }
+
+    .step-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* About Section */
+    .about-box {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2.25rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .about-box h3 {
+      font-size: 1.35rem;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+
+    .about-subtitle {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .about-box p {
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+    }
+
+    .profile-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .profile-links a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.4rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .profile-links a:hover {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Contact Section */
+    .contact-panel {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .contact-panel h2 {
+      font-size: 1.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-panel p {
+      color: #cbd5e1;
+      max-width: 600px;
+      margin: 0 auto 1.75rem auto;
+      font-size: 1.05rem;
+    }
+
+    .contact-meta {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #0b1120;
+      color: #94a3b8;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.88rem;
+      border-top: 1px solid #1e293b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">Cisform <span>BiOmics</span>, LLC</a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#approach">Deliverables</a>
+        <a href="#process">Process</a>
+        <a href="#about">Principal</a>
+        <a href="#contact" class="nav-cta">Request Consultation</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- Hero Section -->
+  <div id="top" class="hero">
+    <div class="hero-inner">
+      <div class="badge">Multi-Omics &bull; NGS Pipelines &bull; Quantitative Biology</div>
+      <h1>Transforming  Complex Sequencing Data into Clear Biological Insight</h1>
+      <p>
+        Ph.D.-led bioinformatics consulting for academic laboratories, core facilities, and biotechnology R&amp;D teams. Reproducible workflows, rigorous statistical modeling, and publication-ready figures—without the overhead of a full-time hire.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Schedule a Free 30-Min Discovery Call</a>
+        <a href="#services" class="btn-secondary">Explore Services &amp; Rates</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <h2>Core Services &amp; Transparent Rates</h2>
+        <p>Modular bioinformatics and quantitative biology support tailored to project scope—from raw FASTQ processing to integrated multi-omics modeling.</p>
+      </div>
+      <div class="services-grid">
+        <div class="card">
+          <div>
+            <h3>NGS &amp; Transcriptomics Pipelines</h3>
+            <p>End-to-end quality control, alignment, quantification, and differential expression analysis for bulk and specialized sequencing.</p>
+            <ul>
+              <li>Bulk RNA-seq, ChIP-seq, DAP-seq &amp; ATAC-seq</li>
+              <li>Differential expression &amp; pathway enrichment</li>
+              <li>Custom reference genomes &amp; non-model organisms</li>
+              <li>Publication-ready heatmaps, PCA &amp; volcano plots</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <span class="price-tag">Starting at $1,200</span>
+            <span class="turnaround">1–2 weeks</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Single-Cell &amp; Multi-Omics Integration</h3>
+            <p>High-resolution cell clustering, trajectory inference, and cross-modal integration of transcriptomic and epigenomic layers.</p>
+            <ul>
+              <li>scRNA-seq &amp; snRNA-seq clustering and annotation</li>
+              <li>Pseudotime trajectory &amp; cell-cell communication</li>
+              <li>Regulatory network &amp; transcription factor binding</li>
+              <li>Multi-omics factor analysis &amp; biomarker discovery</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <span class="price-tag">Starting at $2,000</span>
+            <span class="turnaround">2–3 weeks</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Quantitative Modeling &amp; Custom R/Python</h3>
+            <p>Mechanistic mathematical modeling, time-series forecasting, and reproducible custom software workflows.</p>
+            <ul>
+              <li>Dynamic ODE modeling &amp; environmental response</li>
+              <li>Custom R packages, Snakemake &amp; Nextflow pipelines</li>
+              <li>Manuscript methods writing &amp; reviewer response</li>
+              <li>1-on-1 code review &amp; lab pipeline training</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <span class="price-tag">$150 / hr or Retainer</span>
+            <span class="turnaround">Flexible</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deliverables / Approach Section -->
+  <section id="approach" class="section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>What Every Engagement Delivers</h2>
+        <p>No black-box results. Every project is built for transparency, peer-review rigor, and long-term usability by your lab.</p>
+      </div>
+      <div class="pillars-grid">
+        <div class="pillar">
+          <h3>100% Reproducible Code</h3>
+          <p>Clean, commented R and Python scripts with locked package versions so your team can re-run or extend any step.</p>
+        </div>
+        <div class="pillar">
+          <h3>Publication-Grade Figures</h3>
+          <p>High-resolution vector graphics (PDF/SVG/EPS) formatted to journal standards with custom color palettes and legends.</p>
+        </div>
+        <div class="pillar">
+          <h3>Manuscript-Ready Methods</h3>
+          <p>Detailed statistical and bioinformatic methods text, software citations, and data availability tables ready for submission.</p>
+        </div>
+        <div class="pillar">
+          <h3>Direct Ph.D. Collaboration</h3>
+          <p>Work directly with an experienced principal scientist who understands experimental biology—not an outsourced ticket queue.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section id="process">
+    <div class="container">
+      <div class="section-header">
+        <h2>How We Work Together</h2>
+        <p>A straightforward four-step workflow designed around academic grant timelines and R&amp;D milestones.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">Step 01</div>
+          <h3>Discovery Call</h3>
+          <p>We review your experimental design, sequencing depth, biological questions, and target timeline in a free 30-minute consultation.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">Step 02</div>
+          <h3>Scope &amp; Fixed Quote</h3>
+          <p>You receive a clear statement of work outlining deliverables, milestones, and transparent flat-rate or hourly pricing.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">Step 03</div>
+          <h3>Analysis &amp; Check-Ins</h3>
+          <p>Secure data transfer followed by iterative QC reports, exploratory plots, and biological interpretation reviews.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">Step 04</div>
+          <h3>Handoff &amp; Support</h3>
+          <p>Final delivery of all processed tables, vector figures, documented code repositories, and follow-up support during peer review.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Principal Section -->
+  <section id="about" class="section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Principal Consultant</h2>
+      </div>
+      <div class="about-box">
+        <h3>Jianyang Liu, Ph.D.</h3>
+        <div class="about-subtitle">Founder &amp; Principal Bioinformatician &bull; Cisform BiOmics, LLC</div>
+        <p>
+          Dr. Jianyang Liu is a quantitative biologist, plant geneticist, and bioinformatician with over nine years of postdoctoral and research scientist experience leading multi-omics, next-generation sequencing (NGS), and computational modeling projects.
+        </p>
+        <p>
+          Specializing in RNA-seq, scRNA-seq, ATAC-seq, DAP-seq, and dynamic gene-environment modeling, Cisform BiOmics bridges the gap between high-throughput data generation and mechanistic biological discovery for academic labs and biotech teams.
+        </p>
+        <div class="profile-links">
+          <a href="https://google.com" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="https://orcid.org" target="_blank" rel="noopener">ORCID</a>
+          <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-panel">
+        <h2>Ready to Discuss Your Dataset?</h2>
+        <p>
+          Send a brief overview of your organism, assay type, sample count, and timeline to schedule a complimentary 30-minute consultation.
+        </p>
+        <a href="mailto:contact@cisformbiomics.com" class="btn-primary">Email to Schedule Discovery Call</a>
+        <div class="contact-meta">
+          Direct Email: <strong>contact@cisformbiomics.com</strong> &bull; Winchester, Virginia
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      &copy; 2026 Cisform BiOmics, LLC. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
+  
