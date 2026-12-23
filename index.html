@@ -283,6 +283,42 @@
     .turnaround {
       color: var(--text-muted);
     }
+
+        /* Click-to-Reveal Pricing */
+    .price-toggle-btn {
+      background-color: var(--accent-soft, #ccfbf1);
+      color: var(--accent);
+      border: 1px solid rgba(15, 118, 110, 0.3);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.32rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .price-toggle-btn:hover {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .price-revealed {
+      display: none;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+
+    .card-footer.show-price .price-toggle-btn {
+      display: none;
+    }
+
+    .card-footer.show-price .price-revealed {
+      display: inline-block;
+    }
+
     
     /* Sample Figures / Portfolio */
     .portfolio-grid {
@@ -620,7 +656,7 @@
   <section id="services">
     <div class="container">
       <div class="section-header">
-        <h2>Core Services &amp; Transparent Rates</h2>
+        <h2>Core Analytical Services</h2> 
         <p>Modular bioinformatics and quantitative biology support tailored to project scope—from raw FASTQ processing to integrated multi-omics modeling.</p>
       </div>
       <div class="services-grid">
@@ -635,10 +671,13 @@
               <li>Publication-ready heatmaps, PCA &amp; volcano plots</li>
             </ul>
           </div>
+                    <!-- Card 1: NGS & Transcriptomics -->
           <div class="card-footer">
-            <span class="price-tag">Starting at $1,200</span>
+            <button type="button" class="price-toggle-btn">View Starting Rate</button>
+            <span class="price-revealed" title="Click to hide">Starting at $1,200</span>
             <span class="turnaround">1–2 weeks</span>
           </div>
+
         </div>
 
         <div class="card">
@@ -652,10 +691,14 @@
               <li>Multi-omics factor analysis &amp; biomarker discovery</li>
             </ul>
           </div>
+          
+          <!-- Card 2: Single-Cell & Multi-Omics -->
           <div class="card-footer">
-            <span class="price-tag">Starting at $2,000</span>
+            <button type="button" class="price-toggle-btn">View Starting Rate</button>
+            <span class="price-revealed" title="Click to hide">Starting at $2,000</span>
             <span class="turnaround">2–3 weeks</span>
           </div>
+
         </div>
 
         <div class="card">
@@ -669,10 +712,13 @@
               <li>1-on-1 code review &amp; lab pipeline training</li>
             </ul>
           </div>
+                    <!-- Card 3: Quantitative Modeling & Custom R/Python -->
           <div class="card-footer">
-            <span class="price-tag">$150 / hr or Retainer</span>
+            <button type="button" class="price-toggle-btn">View Standard Rate</button>
+            <span class="price-revealed" title="Click to hide">$150 / hr or Retainer</span>
             <span class="turnaround">Flexible</span>
           </div>
+
         </div>
       </div>
     </div>
@@ -879,6 +925,17 @@
         if (e.key === "Escape" && modal.classList.contains("open")) closeLightbox();
       });
     })();
+  </script>
+
+  <script>
+    document.querySelectorAll(".card-footer").forEach((footer) => {
+      const btn = footer.querySelector(".price-toggle-btn");
+      const rate = footer.querySelector(".price-revealed");
+      if (!btn || !rate) return;
+
+      btn.addEventListener("click", () => footer.classList.add("show-price"));
+      rate.addEventListener("click", () => footer.classList.remove("show-price"));
+    });
   </script>
 
 </body>
