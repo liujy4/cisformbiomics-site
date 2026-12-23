@@ -283,6 +283,68 @@
     .turnaround {
       color: var(--text-muted);
     }
+    
+    /* Sample Figures / Portfolio */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .figure-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .figure-img-wrap {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 230px;
+    }
+
+    .figure-img-wrap img {
+      max-width: 100%;
+      max-height: 260px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .figure-caption {
+      padding: 1.35rem 1.5rem;
+    }
+
+    .figure-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .figure-caption h3 {
+      font-size: 1.08rem;
+      color: #0f172a;
+      margin-bottom: 0.45rem;
+    }
+
+    .figure-caption p {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
 
     /* Why Cisform / Deliverables */
     .pillars-grid {
@@ -441,6 +503,7 @@
       <a href="#top" class="brand">Cisform <span>BiOmics</span>, LLC</a>
       <nav class="nav-links">
         <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
         <a href="#approach">Deliverables</a>
         <a href="#process">Process</a>
         <a href="#about">Principal</a>
@@ -454,7 +517,7 @@
   <div id="top" class="hero">
     <div class="hero-inner">
       <div class="badge">Multi-Omics &bull; NGS Pipelines &bull; Quantitative Biology</div>
-      <h1>Transforming  Complex Sequencing Data into Clear Biological Insight</h1>
+      <h1>Transforming Complex Sequencing Data into Clear Biological Insight!</h1>
       <p>
         Ph.D.-led bioinformatics consulting for academic laboratories, core facilities, and biotechnology R&amp;D teams. Reproducible workflows, rigorous statistical modeling, and publication-ready figures—without the overhead of a full-time hire.
       </p>
@@ -527,8 +590,54 @@
     </div>
   </section>
 
+    <!-- Sample Figures / Portfolio -->
+  <section id="portfolio" class="section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Sample Analytical Deliverables</h2>
+        <p>Examples of publication-ready figures, multi-track annotations, and network visualizations generated via reproducible R and Python workflows.</p>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="figure-card">
+          <div class="figure-img-wrap">
+            <img src="images/multiomics_heatmap.png" alt="Multi-omics annotated gene expression heatmap" loading="lazy" />
+          </div>
+          <div class="figure-caption">
+            <div class="figure-tag">Transcriptomics &amp; Epigenomics</div>
+            <h3>Multi-Track Annotated Expression Heatmap</h3>
+            <p>Stratified hierarchical clustering integrating normalized RNA-seq expression across genotypes and treatments with transcription factor binding tracks.</p>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-img-wrap">
+            <img src="images/wgcna_network.png" alt="WGCNA module-trait correlation matrix" loading="lazy" />
+          </div>
+          <div class="figure-caption">
+            <div class="figure-tag">Systems &amp; Network Biology</div>
+            <h3>Co-Expression Module–Trait Relationships</h3>
+            <p>Weighted Gene Co-Expression Network Analysis (WGCNA) linking transcriptional modules to quantitative physiological and developmental phenotypes.</p>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-img-wrap">
+            <img src="images/scrna_umap.png" alt="Single-cell RNA-seq UMAP clustering" loading="lazy" />
+          </div>
+          <div class="figure-caption">
+            <div class="figure-tag">Single-Cell &amp; Trajectory Modeling</div>
+            <h3>Cell-Type Clustering &amp; Temporal Dynamics</h3>
+            <p>Batch-corrected UMAP embedding and time-course expression modeling highlighting cell-state transitions and candidate regulatory drivers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
   <!-- Deliverables / Approach Section -->
-  <section id="approach" class="section-alt">
+  <section id="approach" >
     <div class="container">
       <div class="section-header">
         <h2>What Every Engagement Delivers</h2>
@@ -588,7 +697,7 @@
   </section>
 
   <!-- About Principal Section -->
-  <section id="about" class="section-alt">
+  <section id="about" >
     <div class="container">
       <div class="section-header">
         <h2>Principal Consultant</h2>
